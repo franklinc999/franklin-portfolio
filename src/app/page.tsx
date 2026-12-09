@@ -188,9 +188,15 @@ export default function Home() {
               </div>
             </Glass>
             <Glass kind="card" className="portrait">
-              <span className="portrait-frame">
+              {/* Two layers of the same photo, split with Nano Banana 3, so the words can pass behind me. */}
+              <span className="portrait-frame portrait-depth">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/assets/portrait.jpg" alt="Franklin in sunglasses and a leather jacket on a path above the sea" width={880} height={1100} loading="lazy" />
+                <img src="/assets/portrait-plate.jpg" alt="Franklin in sunglasses and a leather jacket on a path above the sea" width={880} height={1100} loading="lazy" />
+                <span className="portrait-words" aria-hidden="true">
+                  by the sea
+                </span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="portrait-subject" src="/assets/portrait-subject.webp" alt="" width={880} height={1100} loading="lazy" />
               </span>
               <p className="note">that&rsquo;s me, by the sea</p>
             </Glass>
