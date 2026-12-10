@@ -15,9 +15,8 @@ export const metadata: Metadata = {
 };
 
 const HERE = [
-  { name: "The Pen Factory", where: "/#workshop", description: "A model of my always-on agent team: nine operators, a self-check, a fixer, and one switch that stands it all down." },
-  { name: "Sensitivity converter", where: "/#arcade", description: "Carries your mouse sensitivity from one shooter to another by matching the distance of a full turn." },
-  { name: "Gongfu timer", where: "/#off-the-clock", description: "Counts tea steeps in a glass cup that fills as the seconds run." },
+  { name: "The Pen Factory", where: "/#workshop", description: "A model of my always-on agent team: nine operators, a self-check, a fixer, and one switch that stands it all down.", meta: "On the home page" },
+  { name: "Sensitivity converter", where: "/play#sens", description: "Carries your mouse sensitivity from one shooter to another by matching the distance of a full turn.", meta: "On the Play page" },
 ];
 
 export default function ProjectsPage() {
@@ -50,7 +49,7 @@ export default function ProjectsPage() {
             </Glass>
           </section>
 
-          <section aria-labelledby="line-title">
+          <section id="pipeline" aria-labelledby="line-title">
             <Glass kind="sheet" className="demo">
               <div className="demo-head">
                 <p className="annot">fig. 2: a toy model, not a real system</p>
@@ -112,7 +111,7 @@ export default function ProjectsPage() {
                 <GlassLink key={item.name} href={item.where} className="tile">
                   <h3 className="h3">{item.name}</h3>
                   <p>{item.description}</p>
-                  <p className="meta">On the home page</p>
+                  <p className="meta">{item.meta}</p>
                 </GlassLink>
               ))}
             </div>

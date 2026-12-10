@@ -20,4 +20,10 @@ export const TOOLS: Tool[] = [
     blurb: "Tell it how many days you have and which holidays your company gives. It finds the days to take that add up to the most time off.",
     note: "Nothing is saved",
   },
+  {
+    slug: "gongfu-timer",
+    name: "Gongfu Timer",
+    blurb: "I make a lot of tea. This counts the steeps in a glass cup that fills as the seconds run.",
+    note: "Nothing is saved",
+  },
 ];

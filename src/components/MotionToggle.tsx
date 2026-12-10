@@ -3,17 +3,21 @@
 import { useEffect, useRef } from "react";
 import { Pause, Play } from "lucide-react";
 import { field } from "@/lib/field/engine";
-import { useMotionPaused } from "@/lib/useReducedMotion";
+import { useMotionOff, useMotionPaused } from "@/lib/useReducedMotion";
 import { useToneUnder } from "@/lib/useToneUnder";
 
 const KEY = "motion";
 
 /**
  * Pause button for everything that moves on its own: the drifting ground,
- * the rolling phrase, the pipeline toy. The choice is remembered.
+ * the rolling phrase, the pipeline toy. The choice is remembered. When the
+ * visitor's system already asks for less motion, the button shows that motion
+ * is off and stays off.
  */
 export function MotionToggle() {
   const paused = useMotionPaused();
+  const off = useMotionOff();
+  const systemOff = off && !paused;
   const ref = useRef<HTMLButtonElement>(null);
   useToneUnder(ref);
 
@@ -35,10 +39,18 @@ export function MotionToggle() {
     }
   };
 
-  const label = paused ? "Play motion" : "Pause motion";
-  const Icon = paused ? Play : Pause;
+  const label = systemOff ? "Motion is off in your system settings" : paused ? "Play motion" : "Pause motion";
+  const Icon = off ? Play : Pause;
   return (
-    <button ref={ref} type="button" className="motion-toggle" onClick={toggle} aria-label={label} title={label}>
+    <button
+      ref={ref}
+      type="button"
+      className="motion-toggle"
+      onClick={toggle}
+      disabled={systemOff}
+      aria-label={label}
+      title={label}
+    >
       <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
     </button>
   );

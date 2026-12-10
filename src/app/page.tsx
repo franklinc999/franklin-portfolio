@@ -4,15 +4,14 @@ import { FieldHeading } from "@/components/FieldHeading";
 import { Glass, GlassLink } from "@/components/Glass";
 import { HeroName } from "@/components/HeroName";
 import { Rotator } from "@/components/Rotator";
-import { Tour } from "@/components/play/cast/Tour";
+import { GameCards } from "@/components/GameCards";
 import { TOOLS } from "@/lib/tools";
 import { Contact, PageWrapper } from "@/components/Shared";
 import { Stickers } from "@/components/Stickers";
 import { Trail } from "@/components/Trail";
 import { Zone } from "@/components/Zone";
 import { PenFactory } from "@/components/lab/PenFactory";
-import { SensConverter } from "@/components/lab/SensConverter";
-import { TeaTimer } from "@/components/lab/TeaTimer";
+import { PATH } from "@/lib/work";
 
 const ROLES = ["a product manager", "a builder of agents", "a maker of small games", "a Valorant and League regular", "a tea person"];
 
@@ -46,43 +45,6 @@ export default function Home() {
         </section>
 
         <Stickers />
-
-        <section className="wrap" aria-labelledby="sides-title">
-          <div className="zone-intro">
-            <FieldHeading id="sides-title" className="h-zone">
-              By day, by night, in between
-            </FieldHeading>
-          </div>
-          <div className="card-grid facets">
-            <GlassLink href="/work" className="tile">
-              <p className="note">by day</p>
-              <h3 className="h3">Product</h3>
-              <p>
-                I&rsquo;m a product manager on Call of Duty&rsquo;s live service. I like the unglamorous parts of the
-                job: schedules people can trust, and numbers that mean what they say.
-              </p>
-              <p className="meta">How I work</p>
-            </GlassLink>
-            <GlassLink href="/projects" className="tile">
-              <p className="note">by night</p>
-              <h3 className="h3">Build</h3>
-              <p>
-                When a task repeats, I build an agent for it. Then I build the thing that tells me when the agent is
-                wrong, which is the part that matters.
-              </p>
-              <p className="meta">Things I&rsquo;ve built</p>
-            </GlassLink>
-            <GlassLink href="/play" className="tile">
-              <p className="note">in between</p>
-              <h3 className="h3">Play</h3>
-              <p>
-                Shooters and MOBAs, mostly. I also make small games of my own, because building one is the fastest way
-                to learn why a good one feels good.
-              </p>
-              <p className="meta">Games you can play here</p>
-            </GlassLink>
-          </div>
-        </section>
       </Zone>
 
       <Zone theme="blueprint" id="workshop">
@@ -113,14 +75,41 @@ export default function Home() {
             </ul>
           </Glass>
 
-          <div>
+          <section aria-labelledby="selected-work">
             <div className="section-head">
-              <h3 className="h2 on-map">Also on the bench</h3>
+              <h3 id="selected-work" className="h2 on-map">
+                Selected work
+              </h3>
+              <Link className="text-link on-map" href="/work">
+                How I work
+              </Link>
+            </div>
+            <div className="card-grid">
+              {PATH.slice(0, 3).map((item) => (
+                <GlassLink key={item.org} href="/work" className="tile">
+                  <p className="meta">{item.when}</p>
+                  <h4 className="h3">{item.org}</h4>
+                  <p>{item.role}</p>
+                </GlassLink>
+              ))}
+            </div>
+          </section>
+
+          <section aria-labelledby="other-builds">
+            <div className="section-head">
+              <h3 id="other-builds" className="h2 on-map">
+                Other builds
+              </h3>
               <Link className="text-link on-map" href="/projects">
                 All projects
               </Link>
             </div>
-            <div className="card-grid">
+            <div className="card-grid compact">
+              <GlassLink href="/projects#pipeline" className="tile">
+                <h4 className="h3">Try to break this pipeline</h4>
+                <p>A toy agent line you can poke: send a bad task, switch the checker off, and watch what it does.</p>
+                <p className="meta">Interactive</p>
+              </GlassLink>
               {TOOLS.map((tool) => (
                 <GlassLink key={tool.slug} href={`/tools/${tool.slug}`} className="tile">
                   <h4 className="h3">{tool.name}</h4>
@@ -129,7 +118,7 @@ export default function Home() {
                 </GlassLink>
               ))}
             </div>
-          </div>
+          </section>
         </div>
       </Zone>
 
@@ -138,26 +127,13 @@ export default function Home() {
           <div className="zone-intro">
             <FieldHeading className="h-pixel">Press start</FieldHeading>
             <p className="lede on-map">
-              Games I made, playable right here. I build them to learn why the good ones feel good, and because it
-              is the most fun way to test an idea.
+              Games I made, playable right here. Building one is the fastest way to learn why a good one feels good.{" "}
+              <Link className="text-link" href="/play">
+                All games
+              </Link>
             </p>
           </div>
-
-        </div>
-
-        <Tour />
-
-        <div className="wrap stack">
-          <Glass kind="card" className="demo">
-            <div className="demo-head">
-              <h3 className="h3">Carry your aim between games</h3>
-              <p>
-                Every shooter counts mouse movement differently. Enter your settings for one, and get the sensitivity
-                that feels the same in the others.
-              </p>
-            </div>
-            <SensConverter />
-          </Glass>
+          <GameCards compact lazy />
         </div>
       </Zone>
 
@@ -195,17 +171,6 @@ export default function Home() {
               <p className="note">that&rsquo;s me, by the sea</p>
             </Glass>
           </div>
-
-          <Glass kind="card" className="demo">
-            <div className="demo-head">
-              <h3 className="h3">A gongfu timer</h3>
-              <p>
-                I make a lot of tea. This counts the steeps so I don&rsquo;t have to. The times are starting points:
-                the leaf decides the rest.
-              </p>
-            </div>
-            <TeaTimer />
-          </Glass>
         </div>
       </Zone>
 

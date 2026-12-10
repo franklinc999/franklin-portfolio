@@ -31,7 +31,22 @@ export function Nav() {
   const linkRefs = useRef<(HTMLAnchorElement | null)[]>([]);
   const [lens, setLens] = useState<LensMap | null>(null);
   const [mark, setMark] = useState<{ x: number; w: number } | null>(null);
+  const [tucked, setTucked] = useState(false);
   useToneUnder(navRef);
+
+  // Tuck the nav away while reading down the page, so it never sits on top of
+  // what is being read, and bring it back the moment the visitor scrolls up.
+  useEffect(() => {
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 6) return;
+      setTucked(y > last && y > 160);
+      last = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const active = ITEMS.findIndex((item) =>
     item.href === "/" ? pathname === "/" : pathname === item.href || pathname.startsWith(`${item.href}/`),
@@ -97,7 +112,14 @@ export function Nav() {
           </filter>
         </svg>
       )}
-      <nav ref={navRef} className="nav" aria-label="Primary" style={lensStyle}>
+      <nav
+        ref={navRef}
+        className="nav"
+        aria-label="Primary"
+        data-tucked={tucked || undefined}
+        onFocus={() => setTucked(false)}
+        style={lensStyle}
+      >
         {mark && (
           <span
             className="nav-mark"

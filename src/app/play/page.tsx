@@ -26,7 +26,7 @@ export default function PlayHub() {
             <GameCards as="h2" />
           </section>
 
-          <Glass kind="card" className="demo">
+          <Glass kind="card" className="demo" id="sens">
             <div className="demo-head">
               <h2 className="h3">Carry your aim between games</h2>
               <p>

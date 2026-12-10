@@ -97,6 +97,9 @@ export function Badge() {
         const top = nameBox.getBoundingClientRect().top - stage.getBoundingClientRect().top;
         rope = Math.max(48, top + overlapY - ay - CLIP - ch);
       }
+      // Keep the whole card on screen, and clear of the pause button when it hangs up by the top corner.
+      const margin = ay + rope + CLIP < 72 ? 72 : 16;
+      ax = Math.max(cw / 2 + 16, Math.min(ax, stage.clientWidth - cw / 2 - margin));
       seg = rope / (POINTS - 1);
       const hint = hintRef.current;
       if (hint) {

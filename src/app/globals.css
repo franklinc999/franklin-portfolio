@@ -720,7 +720,19 @@
       background-color 0.35s ease,
       box-shadow 0.35s ease,
       color 0.2s ease,
-      scale 0.14s var(--ease-out);
+      scale 0.14s var(--ease-out),
+      translate 0.3s var(--ease-out);
+  }
+
+  /* Tucked off the bottom edge on phones, off the top on wider screens. */
+  .nav[data-tucked] {
+    translate: -50% calc(100% + 24px);
+  }
+
+  @media (min-width: 760px) {
+    .nav[data-tucked] {
+      translate: -50% calc(-100% - 28px);
+    }
   }
 
   :is(.nav, .motion-toggle)[data-tone="light"] {
@@ -807,8 +819,13 @@
       0 12px 26px -14px rgba(0, 0, 0, 0.75);
   }
 
-  .motion-toggle:active {
+  .motion-toggle:active:not(:disabled) {
     scale: 0.94;
+  }
+
+  .motion-toggle:disabled {
+    opacity: 0.6;
+    cursor: default;
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -1357,6 +1374,31 @@
 
   .card-grid .tile {
     min-height: 208px;
+  }
+
+  /* Short rows: a handful of small things, or one card per game. */
+  .card-grid.compact .tile {
+    min-height: 0;
+  }
+
+  @media (min-width: 1020px) {
+    .card-grid.four {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .shot-compact {
+    padding-bottom: 16px;
+  }
+
+  .shot-compact .shot-body {
+    gap: 4px;
+    padding-top: 14px;
+  }
+
+  .shot-compact .shot-body .meta {
+    margin-top: 0;
+    padding-top: 0;
   }
 
   /* Three sides of one person. The middle tile sits lower, so the row reads as steps. */

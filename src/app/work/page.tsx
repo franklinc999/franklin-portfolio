@@ -3,6 +3,7 @@ import { FieldHeading } from "@/components/FieldHeading";
 import { Glass } from "@/components/Glass";
 import { LINKEDIN, EMAIL, PageIntro, PageWrapper } from "@/components/Shared";
 import { Zone } from "@/components/Zone";
+import { PATH } from "@/lib/work";
 
 export const metadata: Metadata = {
   title: "Work",
@@ -25,15 +26,6 @@ const HABITS = [
     title: "Automate the repeat work",
     body: "If I do the same pull twice, I build something to do it for me, and something else to tell me when it breaks.",
   },
-];
-
-const PATH = [
-  { org: "Activision", role: "Associate Product Manager, Call of Duty", when: "2026 to now" },
-  { org: "Sia (formerly Kaiser Associates)", role: "Associate Consultant", when: "2024 to 2026" },
-  { org: "RSM", role: "AI Consulting Intern", when: "2024" },
-  { org: "OptimizeAI", role: "Product Lead, pre-seed", when: "2024" },
-  { org: "Meta News", role: "Product and Strategy", when: "2022 to 2024" },
-  { org: "Museum of Future Experiences (YC)", role: "Growth and Product", when: "2023" },
 ];
 
 export default function WorkPage() {
