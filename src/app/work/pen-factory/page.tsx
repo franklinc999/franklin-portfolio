@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ControlRoom } from "@/components/ControlRoom";
 import { FieldHeading } from "@/components/FieldHeading";
 import { Glass } from "@/components/Glass";
 import { PageIntro, PageWrapper } from "@/components/Shared";
@@ -57,6 +58,8 @@ export default function PenFactoryPage() {
           readouts, watches the schedule and drafts the replies, so I spend my time on the decisions. It gives me back about 15 hours a week, net of the time I spend checking its work. The agent is the
           easy part. This page is about the rest.
         </PageIntro>
+
+        <ControlRoom />
 
         <section className="wrap card-grid stats" aria-label="By the numbers">
           {STATS.map((stat) => (
