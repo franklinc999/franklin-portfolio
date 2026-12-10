@@ -42,11 +42,11 @@ export default function Home() {
               <p>
                 The always-on team of AI agents I built for my product job on Call of Duty: one process, nine
                 operators, 26 scheduled jobs, about 15 hours of my week back. The real work stays private,
-                so this is a working model of it.{" "}
-                <Link className="text-link" href="/work/pen-factory">
-                  Read how it works
-                </Link>
+                so this is a working model of it.
               </p>
+              <Link className="btn btn-solid door-btn" href="/work/pen-factory">
+                Step inside the control room <span aria-hidden="true">→</span>
+              </Link>
             </div>
             <PenFactory />
             <ul className="pen-rules">

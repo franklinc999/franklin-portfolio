@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Field } from "@/components/Field";
+import { Brand } from "@/components/Brand";
 import { MotionToggle } from "@/components/MotionToggle";
 import { Sparks } from "@/components/Sparks";
 import { Nav } from "@/components/Nav";
@@ -81,6 +82,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <Field />
+        <Brand />
         <Nav />
         <MotionToggle />
         <Sparks />

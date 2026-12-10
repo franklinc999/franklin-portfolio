@@ -798,6 +798,59 @@
     }
   }
 
+  /* The mark, top left. It scrolls away with the page; smoked glass like the
+     nav so it reads over every ground. */
+  .brand {
+    position: absolute;
+    z-index: 50;
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    left: calc(12px + env(safe-area-inset-left, 0px));
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 6px 14px 6px 6px;
+    border-radius: 999px;
+    color: #eef2fa;
+    background: rgba(8, 20, 30, 0.68);
+    -webkit-backdrop-filter: blur(16px) saturate(1.6);
+    backdrop-filter: blur(16px) saturate(1.6);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.1),
+      0 14px 30px -18px rgba(0, 0, 0, 0.8);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+
+  .brand-mark {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: #ff6a1a;
+    color: #1a0d04;
+    font-weight: 800;
+    font-size: 0.8125rem;
+    letter-spacing: -0.02em;
+    transition: rotate 0.3s var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .brand:hover .brand-mark {
+      rotate: -8deg;
+    }
+  }
+
+  @media (min-width: 760px) {
+    .brand {
+      top: 20px;
+      left: 20px;
+    }
+  }
+
   /* Pause for everything that moves on its own. Same smoked glass as the nav. */
   .motion-toggle {
     position: fixed;
@@ -2670,6 +2723,111 @@
     margin-bottom: clamp(18px, 2.4vw, 28px);
   }
 
+  /* The way into the Pen Factory: words and a button on the left, a little
+     lit building on the right, on its own dark screen. */
+  .door {
+    display: grid;
+    gap: 20px;
+    align-items: center;
+    overflow: hidden;
+    background:
+      radial-gradient(60% 90% at 85% 50%, rgba(255, 106, 26, 0.14), transparent 70%),
+      rgba(7, 11, 22, 0.88);
+  }
+
+  .door-copy {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+    min-width: 0;
+  }
+
+  .door-copy .h3 {
+    font-size: clamp(1.25rem, 2.2vw, 1.75rem);
+  }
+
+  .door-cta,
+  .door-btn {
+    --btn-bg: #ff6a1a;
+    --btn-fg: #1a0d04;
+  }
+
+  .door-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+    padding: 13px 20px;
+    border-radius: 999px;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    font-weight: 650;
+    font-size: 0.9688rem;
+    box-shadow: 0 12px 28px -14px rgba(255, 106, 26, 0.8);
+  }
+
+  .door-cta span,
+  .door-btn span {
+    transition: translate 0.25s var(--ease-out);
+  }
+
+  .door-btn {
+    justify-self: start;
+    margin-top: 4px;
+  }
+
+  .door-art {
+    justify-self: center;
+    width: min(220px, 70%);
+    height: auto;
+  }
+
+  .door-desk {
+    fill: rgba(170, 200, 235, 0.3);
+    animation: door-desk 4.4s ease-in-out infinite;
+  }
+
+  @keyframes door-desk {
+    0%,
+    100% {
+      fill: rgba(170, 200, 235, 0.3);
+    }
+    12%,
+    30% {
+      fill: #ff6a1a;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .door:hover .door-cta span,
+    .door-btn:hover span {
+      translate: 4px 0;
+    }
+
+    .door:hover .door-art {
+      scale: 1.03;
+    }
+  }
+
+  .door-art {
+    transition: scale 0.4s var(--ease-out);
+  }
+
+  @media (min-width: 720px) {
+    .door {
+      grid-template-columns: minmax(0, 1fr) 220px;
+      gap: 32px;
+    }
+
+    .door-art {
+      width: 100%;
+    }
+  }
+
+  .door-art.is-still .door-desk {
+    animation: none;
+  }
+
   /* ---------- Lab: anatomy of a slab ---------- */
 
   .anatomy {
@@ -4046,7 +4204,8 @@
    names start with cr- so this block stays self-contained. */
 @layer components {
   .control-room {
-    --cr-glass: rgba(3, 14, 26, 0.64);
+    --cr-ground: #070b16;
+    --cr-glass: rgba(10, 15, 28, 0.94);
     margin: 0 auto clamp(40px, 5.5vw, 72px);
   }
 
@@ -4054,13 +4213,58 @@
     position: relative;
     display: flex;
     flex-direction: column;
-    height: clamp(560px, 68vh, 800px);
   }
 
+  /* The building sits on its own dark screen so the contour field behind the
+     page can't cut through the floors. */
   .cr-view {
     position: relative;
     flex: 1 1 auto;
     min-height: 0;
+    height: clamp(460px, 62vh, 620px);
+    overflow: hidden;
+    border: 1px solid var(--chip-rim);
+    border-radius: 18px;
+    background:
+      radial-gradient(70% 60% at 55% 45%, rgba(255, 106, 26, 0.07), transparent 70%),
+      var(--cr-ground);
+    box-shadow: 0 30px 70px -40px rgba(0, 0, 0, 0.9);
+  }
+
+  .cr-hint {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 106, 26, 0.45);
+    background: rgba(255, 106, 26, 0.1);
+    color: #ffb48a;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+
+  .cr-hint i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff6a1a;
+    animation: cr-blink 1.4s ease-in-out infinite;
+  }
+
+  .cr-hint.is-gone {
+    opacity: 0;
+  }
+
+  .control-room[data-still] .cr-hint i {
+    animation: none;
   }
 
   .cr-view canvas {
@@ -4086,8 +4290,8 @@
 
   .cr-stats {
     position: absolute;
-    top: 0;
-    left: 0;
+    top: 14px;
+    left: 14px;
     z-index: 2;
     display: flex;
     align-items: center;
@@ -4149,7 +4353,7 @@
   .cr-feed {
     position: relative;
     z-index: 2;
-    margin-top: -56px;
+    margin-top: 12px;
     padding: 12px 14px 10px;
     animation: cr-rise 0.8s 0.5s var(--ease-out) both;
   }
@@ -4350,7 +4554,6 @@
     }
 
     .cr-feed {
-      margin-top: -40px;
       padding: 10px 12px 8px;
     }
 
@@ -4441,6 +4644,32 @@
     overflow: hidden;
     isolation: isolate;
     color: var(--bhero-ink);
+    /* Its own night-dark ground, so the badge and the agent loop read crisp
+       instead of fighting the contour field. It fades into the field at the
+       bottom edge. */
+    --halo: 7 11 22;
+    background: linear-gradient(180deg, rgb(var(--halo)) 0%, rgb(var(--halo)) 78%, rgb(var(--halo) / 0) 100%);
+  }
+
+  .bhero-kicker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 18px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--bhero-muted);
+  }
+
+  .bhero-kicker::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 1px;
+    background: var(--bhero-accent);
   }
 
   .bhero-gl {
@@ -4522,6 +4751,11 @@
 
   .bhero-copy > .bhero-lede {
     max-width: min(34ch, 100%);
+  }
+
+  /* Name on two lines, big, the way the badge prints it. */
+  .bhero-copy > .bhero-title {
+    max-width: 9ch;
   }
 
   /* Three numbers, set like a caption on a drawing. */
@@ -4664,6 +4898,10 @@
 
   .bhero-copy > :nth-child(4) {
     animation-delay: 0.22s;
+  }
+
+  .bhero-copy > :nth-child(5) {
+    animation-delay: 0.3s;
   }
 
   /* Without WebGL (or if three.js fails to arrive) a flat badge stands in. */
@@ -4862,6 +5100,11 @@
 
     .bhero-copy > * {
       max-width: 100%;
+    }
+
+    /* The drag hint sits here on a phone, under the badge. */
+    .bhero-kicker {
+      display: none;
     }
 
     .bhero-title {

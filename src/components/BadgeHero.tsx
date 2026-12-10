@@ -179,11 +179,12 @@ export function BadgeHero() {
       )}
 
       <div className="bhero-copy">
+        <p className="bhero-kicker">Product manager · Activision (Microsoft Gaming)</p>
         <h1 id="hero-title" className="bhero-title">
           Franklin Cheng
         </h1>
         <p className="bhero-lede">
-          PM on Call of Duty at Activision (Microsoft Gaming). <strong>I build AI agents that do real work.</strong>
+          PM on Call of Duty. <strong>I build AI agents that do real work.</strong>
         </p>
         <ul className="bhero-proof" aria-label="In numbers">
           {PROOF.map((item) => (

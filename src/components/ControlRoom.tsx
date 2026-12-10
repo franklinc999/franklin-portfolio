@@ -239,6 +239,7 @@ export function ControlRoom() {
   const [runs, setRuns] = useState(0);
   const [feed, setFeed] = useState<FeedItem[]>([]);
   const [tip, setTip] = useState<Tip | null>(null);
+  const [explored, setExplored] = useState(false);
   const seeded = useRef(false);
   const serial = useRef(0);
 
@@ -719,6 +720,7 @@ export function ControlRoom() {
       const key = `${a.name}|${status}|${Math.round(q[0] + px)}|${Math.round(q[1] + py)}`;
       if (key === tipKey) return;
       tipKey = key;
+      setExplored(true);
       setTip({ name: a.name, where: `${f.name} · ${f.tag}`, status, idle: a.state !== "work", x: q[0] + px, y: q[1] + py });
     };
     const onMove = (e: PointerEvent) => {
@@ -877,6 +879,10 @@ export function ControlRoom() {
                 since you arrived
               </span>
             </div>
+          </div>
+          <div className={`cr-hint${explored ? " is-gone" : ""}`} aria-hidden="true">
+            <i />
+            Hover or tap a desk
           </div>
           {tip && (
             <div className="cr-tip cr-panel" style={{ left: tip.x, top: tip.y }} aria-hidden="true">
