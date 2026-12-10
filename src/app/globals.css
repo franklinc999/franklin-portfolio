@@ -3598,3 +3598,515 @@
     animation: none;
   }
 }
+
+/* ---------- Badge hero ----------
+   The home hero (src/components/BadgeHero.tsx): a 3D lanyard badge on two
+   straps in front of a schematic agent loop, drawn with three.js into
+   .bhero-gl. Every rule here is scoped to .bhero-*. The scene is transparent,
+   so the field's ground shows through; the scrim and text halos use the
+   zone's own --halo so they match whatever ground is under them. */
+@layer components {
+  .bhero {
+    --bhero-accent: #ff6a1a;
+    --bhero-accent-ink: #1a0d04;
+    --bhero-ink: #eef2fa;
+    --bhero-ink-2: #c3cce0;
+    --bhero-muted: #97a3bf;
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+    color: var(--bhero-ink);
+  }
+
+  .bhero-gl {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y;
+  }
+
+  .bhero-gl.grab {
+    cursor: grab;
+  }
+
+  .bhero-gl.grabbing {
+    cursor: grabbing;
+  }
+
+  /* Darkens the side the words sit on, so they read over the scene. */
+  .bhero-scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+      radial-gradient(120% 90% at 72% 45%, rgb(var(--halo) / 0) 45%, rgb(var(--halo) / 0.55) 100%),
+      linear-gradient(90deg, rgb(var(--halo) / 0.82) 0%, rgb(var(--halo) / 0.5) 30%, rgb(var(--halo) / 0) 58%);
+  }
+
+  .bhero-copy {
+    position: relative;
+    z-index: 2;
+    align-self: center;
+    width: min(1180px, 100% - var(--gutter) * 2);
+    margin-inline: auto;
+    padding: 24px 0;
+    pointer-events: none;
+  }
+
+  .bhero-copy > * {
+    max-width: min(720px, 58%);
+    pointer-events: auto;
+  }
+
+  .bhero-title {
+    margin: 0 0 22px;
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: clamp(46px, 7.4vw, 112px);
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+    color: var(--bhero-ink);
+  }
+
+  .bhero-title,
+  .bhero-lede,
+  .bhero-proof {
+    text-shadow:
+      0 0 1px rgb(var(--halo) / 0.9),
+      0 0 14px rgb(var(--halo) / 0.9),
+      0 0 30px rgb(var(--halo) / 0.7);
+  }
+
+  .bhero-lede {
+    margin: 0 0 26px;
+    font-size: clamp(17px, 1.45vw, 22px);
+    line-height: 1.4;
+    color: var(--bhero-ink-2);
+    text-wrap: pretty;
+  }
+
+  .bhero-lede strong {
+    font-weight: 600;
+    color: var(--bhero-ink);
+  }
+
+  .bhero-copy > .bhero-lede {
+    max-width: min(34ch, 100%);
+  }
+
+  /* Three numbers, set like a caption on a drawing. */
+  .bhero-proof {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 0;
+    margin: 0 0 32px;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--bhero-muted);
+  }
+
+  .bhero-proof li {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+  }
+
+  .bhero-proof li:first-child::before {
+    content: "";
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-right: 12px;
+    border-radius: 1px;
+    background: var(--bhero-accent);
+  }
+
+  /* The dot trails each item, so a wrapped line never starts with one. */
+  .bhero-proof li:not(:last-child)::after {
+    content: "\00b7";
+    margin: 0 10px;
+    color: var(--bhero-accent);
+  }
+
+  .bhero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* The primary button takes the badge's orange. */
+  .bhero-btn-primary {
+    --btn-bg: var(--bhero-accent);
+    --btn-fg: var(--bhero-accent-ink);
+  }
+
+  .bhero-hint {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--bhero-muted);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.7s;
+  }
+
+  .bhero-hint.show {
+    opacity: 1;
+  }
+
+  .bhero-arrow {
+    display: inline-block;
+    width: 22px;
+    height: 1px;
+    background: var(--bhero-muted);
+    animation: bhero-nudge 1.6s ease-in-out infinite;
+  }
+
+  @keyframes bhero-nudge {
+    50% {
+      transform: translateX(-7px);
+    }
+  }
+
+  .bhero-foot {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px var(--gutter) calc(96px + env(safe-area-inset-bottom, 0px));
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--bhero-muted);
+    pointer-events: none;
+  }
+
+  .bhero-flow {
+    display: flex;
+    gap: 9px;
+    align-items: center;
+  }
+
+  .bhero-flow i {
+    font-style: normal;
+    color: var(--bhero-accent);
+  }
+
+  @keyframes bhero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .bhero-copy > * {
+    animation: bhero-rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .bhero-copy > :nth-child(2) {
+    animation-delay: 0.07s;
+  }
+
+  .bhero-copy > :nth-child(3) {
+    animation-delay: 0.14s;
+  }
+
+  .bhero-copy > :nth-child(4) {
+    animation-delay: 0.22s;
+  }
+
+  /* Without WebGL (or if three.js fails to arrive) a flat badge stands in. */
+  .bhero-fallback {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .bhero-flat .bhero-gl,
+  .bhero-flat .bhero-hint {
+    display: none;
+  }
+
+  .bhero-fb-pipe {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 18%;
+    width: 100%;
+    height: 100%;
+    opacity: 0.6;
+    font-family: var(--font-mono);
+  }
+
+  .bhero-fb-straps {
+    position: absolute;
+    left: 72%;
+    top: -24px;
+    width: 0;
+    height: calc(46% - 141px);
+  }
+
+  .bhero-fb-straps i {
+    position: absolute;
+    bottom: 0;
+    left: -7px;
+    width: 14px;
+    height: 100%;
+    background: var(--bhero-accent);
+    transform-origin: bottom center;
+    transform: rotate(-13deg);
+    box-shadow: inset 2px 0 0 rgba(0, 0, 0, 0.15);
+  }
+
+  .bhero-fb-straps i + i {
+    transform: rotate(13deg);
+  }
+
+  .bhero-fb-badge {
+    position: absolute;
+    left: 72%;
+    top: 46%;
+    width: 220px;
+    height: 330px;
+    overflow: hidden;
+    transform: translate(-50%, -50%) rotate(-2.5deg);
+    border-radius: 14px;
+    background: #f4f1ea;
+    color: #0c1324;
+    box-shadow:
+      0 30px 60px rgba(0, 0, 0, 0.55),
+      0 0 0 1px rgba(255, 255, 255, 0.35);
+  }
+
+  .bhero-fb-badge::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(115deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0) 38%, rgba(255, 255, 255, 0) 72%, rgba(255, 255, 255, 0.14) 100%);
+  }
+
+  .bhero-fb-band {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    padding: 0 14px;
+    background: var(--bhero-accent);
+    color: #fff;
+  }
+
+  .bhero-fb-band b {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+  }
+
+  .bhero-fb-band span {
+    font-family: var(--font-mono);
+    font-size: 7.5px;
+    line-height: 1.6;
+    letter-spacing: 0.12em;
+    text-align: right;
+  }
+
+  .bhero-fb-slot {
+    position: absolute;
+    left: 50%;
+    top: 9px;
+    width: 36px;
+    height: 6px;
+    margin-left: -18px;
+    border-radius: 3px;
+    background: rgba(20, 8, 0, 0.45);
+  }
+
+  .bhero-fb-term {
+    height: 92px;
+    margin: 14px 14px 10px;
+    padding: 8px 10px;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #0b1020;
+    color: #e6ebf5;
+    font-family: var(--font-mono);
+    font-size: 7.5px;
+    line-height: 1.6;
+    white-space: pre;
+  }
+
+  .bhero-fb-term i {
+    font-style: normal;
+    color: var(--bhero-accent);
+  }
+
+  .bhero-fb-term em {
+    font-style: normal;
+    color: #8a97b5;
+  }
+
+  .bhero-fb-name {
+    padding: 0 14px;
+    font-size: 28px;
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+  }
+
+  .bhero-fb-role {
+    padding: 8px 14px 0;
+    font-family: var(--font-mono);
+    font-size: 6.5px;
+    line-height: 1.8;
+    letter-spacing: 0.12em;
+    color: #4b5570;
+  }
+
+  .bhero-fb-role em {
+    font-style: normal;
+    color: var(--bhero-accent);
+  }
+
+  .bhero-fb-bar {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    width: 48%;
+    height: 22px;
+    background: repeating-linear-gradient(90deg, #0c1324 0 2px, transparent 2px 4px, #0c1324 4px 7px, transparent 7px 9px, #0c1324 9px 10px, transparent 10px 13px);
+  }
+
+  .bhero-fb-id {
+    position: absolute;
+    right: 14px;
+    bottom: 16px;
+    font-family: var(--font-mono);
+    font-size: 6.5px;
+    line-height: 1.8;
+    letter-spacing: 0.12em;
+    text-align: right;
+    color: #4b5570;
+  }
+
+  /* Wide screens: the nav is a capsule at the top, so the foot can sit low. */
+  @media (min-width: 760px) {
+    .bhero-foot {
+      padding: 22px var(--gutter);
+    }
+  }
+
+  /* Phones and portrait: the badge hangs in the top half, the words sit under it. */
+  @media (max-width: 820px) {
+    .bhero-scrim {
+      background:
+        radial-gradient(100% 70% at 50% 30%, rgb(var(--halo) / 0) 50%, rgb(var(--halo) / 0.45) 100%),
+        linear-gradient(180deg, rgb(var(--halo) / 0) 40%, rgb(var(--halo) / 0.72) 58%, rgb(var(--halo) / 0.94) 76%);
+    }
+
+    .bhero-copy {
+      align-self: end;
+      padding: 0 0 14px;
+    }
+
+    .bhero-copy > * {
+      max-width: 100%;
+    }
+
+    .bhero-title {
+      margin-bottom: 16px;
+      font-size: clamp(42px, 12.6vw, 64px);
+    }
+
+    .bhero-lede {
+      margin-bottom: 20px;
+      font-size: 17px;
+    }
+
+    .bhero-copy > .bhero-lede {
+      max-width: min(30ch, 100%);
+    }
+
+    .bhero-proof {
+      margin-bottom: 24px;
+      font-size: 0.75rem;
+    }
+
+    .bhero-cta .btn {
+      min-height: 44px;
+      padding: 0 16px;
+      font-size: 0.9rem;
+    }
+
+    .bhero-foot {
+      padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .bhero-fb-badge {
+      left: 50%;
+      top: 36%;
+      transform: translate(-50%, -50%) rotate(-2.5deg) scale(0.8);
+    }
+
+    .bhero-fb-straps {
+      left: 50%;
+      height: calc(36% - 108px);
+    }
+  }
+
+  @media (max-height: 520px) and (min-width: 821px) {
+    .bhero-title {
+      margin-bottom: 12px;
+      font-size: clamp(40px, 6vw, 56px);
+    }
+
+    .bhero-lede {
+      margin-bottom: 18px;
+    }
+
+    .bhero-foot {
+      padding-top: 12px;
+      padding-bottom: 12px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bhero-copy > * {
+      animation: none;
+    }
+
+    .bhero-arrow {
+      animation: none;
+    }
+  }
+}

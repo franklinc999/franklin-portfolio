@@ -1,9 +1,7 @@
 import Link from "next/link";
-import { Badge } from "@/components/Badge";
+import { BadgeHero } from "@/components/BadgeHero";
 import { FieldHeading } from "@/components/FieldHeading";
 import { Glass, GlassLink } from "@/components/Glass";
-import { HeroName } from "@/components/HeroName";
-import { Rotator } from "@/components/Rotator";
 import { GameCards } from "@/components/GameCards";
 import { TOOLS } from "@/lib/tools";
 import { Contact, PageWrapper } from "@/components/Shared";
@@ -12,8 +10,6 @@ import { Trail } from "@/components/Trail";
 import { Zone } from "@/components/Zone";
 import { PenFactory } from "@/components/lab/PenFactory";
 import { PATH } from "@/lib/work";
-
-const ROLES = ["a product manager", "a builder of agents", "a maker of small games", "a Valorant and League regular", "a tea person"];
 
 const SELECTED = ["Activision (Microsoft Gaming)", "Sia (formerly Kaiser Associates)", "Meta News"];
 
@@ -24,27 +20,7 @@ export default function Home() {
     <PageWrapper ground="sunset">
       <Trail />
       <Zone theme="abyss">
-        <section className="hero">
-          <Badge />
-          <div className="hero-copy wrap">
-            <HeroName lines={["Franklin", "Cheng"]} />
-            <p className="lede on-map">
-              <span className="rotator-line">
-                I&rsquo;m <Rotator items={ROLES} />
-              </span>
-              By day I work on Call of Duty at Activision (Microsoft Gaming). The rest of the time I build AI agents, make small games,
-              and brew a lot of tea.
-            </p>
-            <div className="hero-actions">
-              <Link className="btn btn-solid" href="/projects">
-                See what I build
-              </Link>
-              <Link className="btn btn-glass" href="/play">
-                Play a game I made
-              </Link>
-            </div>
-          </div>
-        </section>
+        <BadgeHero />
 
         <Stickers />
       </Zone>
