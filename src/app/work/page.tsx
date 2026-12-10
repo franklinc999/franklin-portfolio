@@ -33,7 +33,7 @@ export default function WorkPage() {
     <PageWrapper ground="paper">
       <Zone theme="abyss">
         <PageIntro title="Work, briefly">
-          I&rsquo;m a product manager on Call of Duty&rsquo;s live service at Activision. Before that I was a strategy
+          I&rsquo;m a product manager on Call of Duty&rsquo;s live service at Activision (Microsoft Gaming). Before that I was a strategy
           consultant. The job titles changed; the way I work mostly didn&rsquo;t.
         </PageIntro>
 
@@ -69,6 +69,13 @@ export default function WorkPage() {
                     <span className="org">{item.org}</span>
                     <span className="when">{item.when}</span>
                     <span className="role">{item.role}</span>
+                    {item.proof && (
+                      <ul className="proof-list">
+                        {item.proof.map((line) => (
+                          <li key={line}>{line}</li>
+                        ))}
+                      </ul>
+                    )}
                   </li>
                 ))}
               </ol>

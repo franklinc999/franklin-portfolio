@@ -3229,7 +3229,7 @@
     rotate: -3deg;
   }
 
-  .timeline li {
+  .timeline > li {
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 2px 18px;
@@ -3237,12 +3237,31 @@
     border-top: 1px solid var(--color-border);
   }
 
-  .timeline li:first-child {
+  .proof-list {
+    grid-column: 1 / -1;
+    display: grid;
+    gap: 6px;
+    margin: 8px 0 0;
+    padding-left: 1.1em;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--color-text);
+  }
+
+  .tile .proof-line {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.9375rem;
+    color: var(--color-text);
+  }
+
+  .timeline > li:first-child {
     border-top: 0;
     padding-top: 4px;
   }
 
-  .timeline li:last-child {
+  .timeline > li:last-child {
     padding-bottom: 0;
   }
 

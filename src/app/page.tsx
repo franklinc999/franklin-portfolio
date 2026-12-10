@@ -15,7 +15,7 @@ import { PATH } from "@/lib/work";
 
 const ROLES = ["a product manager", "a builder of agents", "a maker of small games", "a Valorant and League regular", "a tea person"];
 
-const SELECTED = ["Activision", "Sia (formerly Kaiser Associates)", "Meta News"];
+const SELECTED = ["Activision (Microsoft Gaming)", "Sia (formerly Kaiser Associates)", "Meta News"];
 
 const LOVES = ["Valorant", "League of Legends", "Call of Duty", "Cooking", "Tea", "Pickleball", "Credit card points"];
 
@@ -32,7 +32,7 @@ export default function Home() {
               <span className="rotator-line">
                 I&rsquo;m <Rotator items={ROLES} />
               </span>
-              By day I work on Call of Duty at Activision. The rest of the time I build AI agents, make small games,
+              By day I work on Call of Duty at Activision (Microsoft Gaming). The rest of the time I build AI agents, make small games,
               and brew a lot of tea.
             </p>
             <div className="hero-actions">
@@ -95,6 +95,7 @@ export default function Home() {
                   <p className="meta">{item.when}</p>
                   <h4 className="h3">{item.org}</h4>
                   <p>{item.role}</p>
+                  {item.proof && <p className="proof-line">{item.proof[0]}</p>}
                 </GlassLink>
               ))}
             </div>
