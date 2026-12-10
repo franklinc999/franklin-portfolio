@@ -65,7 +65,7 @@ export default function Home() {
               <h3 className="h3">The Pen Factory</h3>
               <p>
                 The always-on team of AI agents I built for my product job on Call of Duty: one process, nine
-                operators, 26 scheduled jobs, and an outcome contract on every pipeline. The real work stays private,
+                operators, 26 scheduled jobs, about 15 hours of my week back. The real work stays private,
                 so this is a working model of it.{" "}
                 <Link className="text-link" href="/work/pen-factory">
                   Read how it works

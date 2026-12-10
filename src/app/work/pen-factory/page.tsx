@@ -12,10 +12,10 @@ export const metadata: Metadata = {
 };
 
 const STATS = [
+  { value: "15 h", label: "a week back, after reviewing their work" },
   { value: "9", label: "agents, each with one job" },
   { value: "26", label: "scheduled jobs" },
   { value: "12+", label: "pipelines with an outcome contract" },
-  { value: "0", label: "posts without my approval" },
 ];
 
 const OPERATORS = [
@@ -54,7 +54,7 @@ export default function PenFactoryPage() {
       <Zone theme="abyss">
         <PageIntro title="The Pen Factory" back={{ href: "/work", label: "Work" }}>
           An always-on team of AI agents I built for my product job on Call of Duty. It pulls the data, writes the
-          readouts, watches the schedule and drafts the replies, so I spend my time on the decisions. The agent is the
+          readouts, watches the schedule and drafts the replies, so I spend my time on the decisions. It gives me back about 15 hours a week, net of the time I spend checking its work. The agent is the
           easy part. This page is about the rest.
         </PageIntro>
 
