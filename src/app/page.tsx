@@ -162,11 +162,22 @@ export default function Home() {
       </Zone>
 
       <Zone theme="paper" id="off-the-clock">
-        <div className="wrap stack">
-          <div className="zone-intro">
-            <FieldHeading className="h-voice">Off the clock</FieldHeading>
+        {/* Three layers of one photo, split with Nano Banana 3: the sea, the section's name, then me on top.
+            Scrolling pulls the sea back and brings me forward, so the words sit between us. */}
+        <div className="sea-scene">
+          <div className="sea-stage">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="sea-plate" src="/assets/portrait-plate.jpg" alt="Franklin in sunglasses and a leather jacket on a path above the sea" width={880} height={1100} />
+            <h2 className="sea-words">
+              <span>Off the</span> <span>clock</span>
+            </h2>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="sea-subject" src="/assets/portrait-subject.webp" alt="" width={880} height={1100} />
+            <p className="sea-note note">that&rsquo;s me, by the sea</p>
           </div>
+        </div>
 
+        <div className="wrap stack">
           <div className="about">
             <Glass kind="sheet" className="prose voice">
               <p className="voice">
@@ -186,19 +197,6 @@ export default function Home() {
                 ))}
                 <span className="note">ask me about any of these</span>
               </div>
-            </Glass>
-            <Glass kind="card" className="portrait">
-              {/* Two layers of the same photo, split with Nano Banana 3, so the words can pass behind me. */}
-              <span className="portrait-frame portrait-depth">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src="/assets/portrait-plate.jpg" alt="Franklin in sunglasses and a leather jacket on a path above the sea" width={880} height={1100} loading="lazy" />
-                <span className="portrait-words" aria-hidden="true">
-                  by the sea
-                </span>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img className="portrait-subject" src="/assets/portrait-subject.webp" alt="" width={880} height={1100} loading="lazy" />
-              </span>
-              <p className="note">that&rsquo;s me, by the sea</p>
             </Glass>
           </div>
 
