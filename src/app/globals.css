@@ -3515,6 +3515,447 @@
     padding-bottom: 0;
   }
 
+  /* ---------- Hero: kinetic type (KineticHero) ---------- */
+
+  /*
+    src/components/KineticHero.tsx, at the top of /projects. The root is a
+    scroll track taller than the screen; the hero is pinned inside it while
+    the words melt, then its canvas fades into the site's own ground and the
+    page after it rises over. States, set from script on .khero:
+      data-gl     the WebGL canvas draws the words (the h1 is invisible)
+      data-ready  fonts are in and the words are laid out; the intro may run
+      data-still  reduced motion, ?still or the pause button: nothing moves
+  */
+  .khero {
+    --kh-bg: #070a12;
+    --kh-ink: #f3f5f9;
+    --kh-muted: #8e97ab;
+    --kh-faint: #6b7489;
+    --kh-line: rgba(255, 255, 255, 0.09);
+    --kh-accent: #ff6a1a;
+    --kh-accent-ink: #160a03;
+    --kh-gutter: 16px;
+    --kh-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+    position: relative;
+  }
+
+  /* Only the moving version is pinned. What follows rises over the melt. */
+  .khero[data-gl] {
+    height: 200vh;
+    height: 200svh;
+    margin-bottom: -60vh;
+    margin-bottom: -60svh;
+  }
+
+  .khero[data-gl] + * {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (min-width: 760px) {
+    .khero {
+      --kh-gutter: 40px;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .khero {
+      --kh-gutter: 56px;
+    }
+  }
+
+  .khero-pin {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100svh;
+    /* Clear the pause button above and, on phones, the tab bar below. */
+    padding: 68px var(--kh-gutter) calc(80px + env(safe-area-inset-bottom, 0px));
+    overflow: hidden;
+    isolation: isolate;
+    color: var(--kh-ink);
+    font-family: var(--font-sans);
+    line-height: 1.4;
+    background:
+      repeating-radial-gradient(ellipse 62% 48% at 28% 38%, transparent 0 44px, rgba(255, 255, 255, 0.035) 44px 45px),
+      repeating-radial-gradient(ellipse 70% 60% at 82% 88%, transparent 0 56px, rgba(255, 255, 255, 0.028) 56px 57px),
+      var(--kh-bg);
+  }
+
+  /* The canvas paints the ground, so the melt can fade through to the field. */
+  .khero[data-gl] .khero-pin {
+    background: none;
+  }
+
+  @media (min-width: 760px) {
+    .khero-pin {
+      /* Clear the floating nav. */
+      padding-top: 88px;
+      padding-bottom: 0;
+    }
+  }
+
+  .khero-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: none;
+    width: 100%;
+    height: 100%;
+  }
+
+  .khero[data-gl] .khero-canvas {
+    display: block;
+  }
+
+  .khero-pin > :not(.khero-canvas) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .khero-stage {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    min-height: 0;
+  }
+
+  .khero-name {
+    width: 100%;
+    font-weight: 800;
+    font-stretch: 100%;
+    text-transform: uppercase;
+    color: var(--kh-ink);
+    text-wrap: nowrap;
+  }
+
+  .khero-line {
+    display: block;
+    line-height: 0.73;
+    white-space: nowrap;
+    letter-spacing: -0.045em;
+  }
+
+  .khero[data-gl] .khero-name {
+    opacity: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    pointer-events: none;
+  }
+
+  /* The fold: tagline, proof, links, hint. */
+  .khero-fold {
+    flex: none;
+    will-change: transform, opacity;
+  }
+
+  .khero-below {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    padding: 22px 0 14px;
+    border-top: 1px solid var(--kh-line);
+  }
+
+  .khero-tag {
+    max-width: 40ch;
+    font-size: clamp(17px, 1.1vw + 11px, 22px);
+    font-weight: 400;
+    line-height: 1.35;
+    letter-spacing: -0.012em;
+    color: var(--kh-ink);
+    text-wrap: balance;
+  }
+
+  .khero-tag strong {
+    font-weight: 650;
+  }
+
+  .khero-proof {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .khero-v {
+    display: block;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--kh-ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .khero-k,
+  .khero-hint {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .khero-k {
+    display: block;
+    margin-top: 9px;
+    color: var(--kh-muted);
+  }
+
+  .khero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .khero-btn {
+    display: inline-flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--kh-line);
+    border-radius: 6px;
+    color: var(--kh-ink);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    text-decoration: none;
+    transition:
+      border-color 0.2s,
+      background-color 0.2s,
+      transform 0.2s var(--kh-ease);
+  }
+
+  .khero-arr {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--kh-muted);
+    transition:
+      transform 0.25s var(--kh-ease),
+      color 0.2s;
+  }
+
+  .khero-btn:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.04);
+    transform: translateY(-1px);
+  }
+
+  .khero-btn:hover .khero-arr {
+    transform: translate(2px, -2px);
+    color: var(--kh-ink);
+  }
+
+  .khero-btn-primary {
+    border-color: var(--kh-accent);
+    background: var(--kh-accent);
+    color: var(--kh-accent-ink);
+    font-weight: 600;
+  }
+
+  .khero-btn-primary:hover {
+    border-color: #ff7c38;
+    background: #ff7c38;
+  }
+
+  .khero-btn:focus-visible {
+    outline: 2px solid var(--kh-accent);
+    outline-offset: 3px;
+  }
+
+  .khero-hint {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 48px;
+    color: var(--kh-faint);
+  }
+
+  .khero-sc {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .khero-bar {
+    position: relative;
+    width: 1px;
+    height: 26px;
+    overflow: hidden;
+    background: var(--kh-line);
+  }
+
+  .khero-bar::after {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--kh-accent);
+    animation: khero-drop 1.9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+
+  @keyframes khero-drop {
+    0% {
+      top: -100%;
+    }
+
+    50%,
+    100% {
+      top: 100%;
+    }
+  }
+
+  .khero-aff {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--kh-muted);
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .khero-aff > span {
+    display: inline-block;
+    transition:
+      opacity 0.5s,
+      transform 0.5s var(--kh-ease);
+  }
+
+  .khero-aff > span.is-gone {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+
+  /* Nothing to drag when the words are plain text. */
+  .khero:not([data-gl]) .khero-aff > span {
+    visibility: hidden;
+  }
+
+  .khero-nx {
+    white-space: nowrap;
+  }
+
+  @media (min-width: 900px) {
+    .khero-below {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-rows: auto auto;
+      gap: 28px 56px;
+      padding: 28px 0 20px;
+    }
+
+    .khero-tag {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .khero-proof {
+      grid-column: 1;
+      grid-row: 2;
+      max-width: 620px;
+    }
+
+    .khero-cta {
+      flex-wrap: nowrap;
+      grid-column: 2;
+      grid-row: 1 / 3;
+      align-self: end;
+    }
+
+    .khero-btn {
+      flex: none;
+      min-width: 124px;
+      padding: 0 20px;
+    }
+
+    .khero-v {
+      font-size: 30px;
+    }
+  }
+
+  /* Intro: the fold rises in after the words. Hidden only where script will reveal it. */
+  @keyframes khero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (scripting: enabled) {
+    .khero:not([data-ready], [data-still]) :is(.khero-tag, .khero-proof, .khero-cta, .khero-hint) {
+      opacity: 0;
+    }
+
+    .khero:not([data-ready], [data-still], [data-gl]) .khero-line {
+      opacity: 0;
+    }
+  }
+
+  .khero[data-ready]:not([data-still]) .khero-tag {
+    animation: khero-rise 0.9s var(--kh-ease) 1.05s both;
+  }
+
+  .khero[data-ready]:not([data-still]) .khero-proof {
+    animation: khero-rise 0.9s var(--kh-ease) 1.2s both;
+  }
+
+  .khero[data-ready]:not([data-still]) .khero-cta {
+    animation: khero-rise 0.9s var(--kh-ease) 1.35s both;
+  }
+
+  .khero[data-ready]:not([data-still]) .khero-hint {
+    animation: khero-rise 0.9s var(--kh-ease) 1.75s both;
+  }
+
+  .khero[data-ready]:not([data-still], [data-gl]) .khero-line:nth-child(1) {
+    animation: khero-rise 1s var(--kh-ease) 0.25s both;
+  }
+
+  .khero[data-ready]:not([data-still], [data-gl]) .khero-line:nth-child(n + 2) {
+    animation: khero-rise 1s var(--kh-ease) 0.4s both;
+  }
+
+  .khero[data-still] .khero-bar::after {
+    animation: none;
+  }
+
+  .khero[data-still] :is(.khero-btn, .khero-arr, .khero-aff > span) {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .khero :is(.khero-tag, .khero-proof, .khero-cta, .khero-hint, .khero-line),
+    .khero-bar::after {
+      animation: none !important;
+    }
+
+    .khero :is(.khero-tag, .khero-proof, .khero-cta, .khero-hint, .khero-line) {
+      opacity: 1 !important;
+    }
+
+    .khero :is(.khero-btn, .khero-arr, .khero-aff > span) {
+      transition: none;
+    }
+  }
+
+  /* ---------- end Hero: kinetic type ---------- */
+
   /* ---------- Project rows ---------- */
 
   .rows {

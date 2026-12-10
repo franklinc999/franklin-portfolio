@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { GameCards } from "@/components/GameCards";
 import { Glass, GlassLink } from "@/components/Glass";
-import { PageIntro, PageWrapper } from "@/components/Shared";
+import { PageWrapper } from "@/components/Shared";
+import { KineticHero } from "@/components/KineticHero";
+import type { KineticAction } from "@/components/KineticHero";
 import { Zone } from "@/components/Zone";
 import { TOOLS } from "@/lib/tools";
 import { AgentLine } from "@/components/lab/AgentLine";
@@ -15,6 +17,17 @@ export const metadata: Metadata = {
   description: "Things Franklin Cheng has built: four browser games, an always-on team of agents, and a few small tools you can use.",
 };
 
+const PROOF = [
+  { value: "9", label: "agents in production" },
+  { value: "~15 h", label: "a week back" },
+  { value: "4", label: "games shipped" },
+];
+
+const ACTIONS: KineticAction[] = [
+  { label: "See the agents", href: "/work/pen-factory", primary: true },
+  { label: "Play a game", href: "/play" },
+];
+
 const HERE = [
   { name: "The Pen Factory", where: "/work/pen-factory", description: "The always-on agent team I run at work: nine operators, a self-check, a fixer, and one switch that stands it all down.", meta: "Case study" },
   { name: "Sensitivity converter", where: "/play#sens", description: "Carries your mouse sensitivity from one shooter to another by matching the distance of a full turn.", meta: "On the Play page" },
@@ -24,10 +37,18 @@ export default function ProjectsPage() {
   return (
     <PageWrapper ground="blueprint">
       <Zone theme="blueprint" className="zone-last">
-        <PageIntro title="Things I’ve built" titleClass="h1">
-          Side projects, made on nights and weekends. Most are small on purpose: the point is to learn what a product
-          needs by shipping one.
-        </PageIntro>
+        <KineticHero
+          lines={["Things", "I built"]}
+          tagline={
+            <>
+              Side projects and work tools: <strong>AI agents</strong> that run every day, four browser games, and
+              small tools you can use.
+            </>
+          }
+          proof={PROOF}
+          actions={ACTIONS}
+          next="Next: the games"
+        />
 
         <div className="wrap stack">
           <section aria-label="Games">
