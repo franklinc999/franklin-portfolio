@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { GameCards } from "@/components/GameCards";
 import { Glass, GlassLink } from "@/components/Glass";
 import { PageIntro, PageWrapper } from "@/components/Shared";
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 const HERE = [
-  { name: "The Pen Factory", where: "/#workshop", description: "A model of my always-on agent team: nine operators, a self-check, a fixer, and one switch that stands it all down.", meta: "On the home page" },
+  { name: "The Pen Factory", where: "/work/pen-factory", description: "The always-on agent team I run at work: nine operators, a self-check, a fixer, and one switch that stands it all down.", meta: "Case study" },
   { name: "Sensitivity converter", where: "/play#sens", description: "Carries your mouse sensitivity from one shooter to another by matching the distance of a full turn.", meta: "On the Play page" },
 ];
 
@@ -36,13 +37,17 @@ export default function ProjectsPage() {
           <section id="pen-factory" aria-labelledby="pen-title">
             <Glass kind="sheet" className="demo">
               <div className="demo-head">
-                <p className="annot">fig. 1: a model of the real thing, with made-up work</p>
+                <p className="annot">fig. 1: a model of a real system I run at work</p>
                 <h2 id="pen-title" className="h3">
                   The Pen Factory
                 </h2>
                 <p>
-                  An always-on team of agents that runs on my laptop: one process, nine operators, 26 scheduled jobs.
-                  Always on, draft first, self-healing. The work on screen is invented.
+                  The always-on team of AI agents I built for my product job: one process, nine operators, 26
+                  scheduled jobs. Always on, draft first, self-healing. The real work stays private, so this is a
+                  working model.{" "}
+                  <Link className="text-link" href="/work/pen-factory">
+                    Read the case study
+                  </Link>
                 </p>
               </div>
               <PenFactory />

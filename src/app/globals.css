@@ -2657,6 +2657,19 @@
     }
   }
 
+  /* Big numbers on a case study. */
+  .stats .stat-value {
+    font-weight: 800;
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--color-text);
+  }
+
+  .feature-link {
+    margin-bottom: clamp(18px, 2.4vw, 28px);
+  }
+
   /* ---------- Lab: anatomy of a slab ---------- */
 
   .anatomy {

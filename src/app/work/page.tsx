@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { FieldHeading } from "@/components/FieldHeading";
-import { Glass } from "@/components/Glass";
+import { Glass, GlassLink } from "@/components/Glass";
 import { LINKEDIN, EMAIL, PageIntro, PageWrapper } from "@/components/Shared";
 import { Zone } from "@/components/Zone";
 import { PATH } from "@/lib/work";
@@ -36,6 +36,14 @@ export default function WorkPage() {
           I&rsquo;m a product manager on Call of Duty&rsquo;s live service at Activision. Before that I was a strategy
           consultant. The job titles changed; the way I work mostly didn&rsquo;t.
         </PageIntro>
+
+        <section className="wrap">
+          <GlassLink href="/work/pen-factory" className="tile feature-link">
+            <p className="meta">Case study</p>
+            <h2 className="h3">The Pen Factory: nine AI agents I run at work</h2>
+            <p>How an always-on agent team earns trust: outcome contracts, a fixer, a dead-man switch and an AI budget it can&rsquo;t blow.</p>
+          </GlassLink>
+        </section>
 
         <section className="wrap card-grid facets" aria-label="How I work">
           {HABITS.map((habit) => (

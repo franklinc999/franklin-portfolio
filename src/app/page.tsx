@@ -15,6 +15,8 @@ import { PATH } from "@/lib/work";
 
 const ROLES = ["a product manager", "a builder of agents", "a maker of small games", "a Valorant and League regular", "a tea person"];
 
+const SELECTED = ["Activision", "Sia (formerly Kaiser Associates)", "Meta News"];
+
 const LOVES = ["Valorant", "League of Legends", "Call of Duty", "Cooking", "Tea", "Pickleball", "Credit card points"];
 
 export default function Home() {
@@ -50,7 +52,7 @@ export default function Home() {
       <Zone theme="blueprint" id="workshop">
         <div className="wrap stack">
           <div className="zone-intro">
-            <p className="annot on-map">fig. 1: a model of the real thing, with made-up work</p>
+            <p className="annot on-map">fig. 1: a model of a real system I run at work</p>
             <FieldHeading className="h-zone">From the workshop</FieldHeading>
             <p className="lede on-map">
               I build agents for work that repeats. The agent is the easy part. What decides whether you can trust
@@ -62,9 +64,12 @@ export default function Home() {
             <div className="demo-head">
               <h3 className="h3">The Pen Factory</h3>
               <p>
-                An always-on team of agents that runs on my laptop: one process, nine operators, 26 scheduled jobs.
-                Each operator has a job and an autonomy level. This is a model of it, and the work on screen is
-                invented.
+                The always-on team of AI agents I built for my product job on Call of Duty: one process, nine
+                operators, 26 scheduled jobs, and an outcome contract on every pipeline. The real work stays private,
+                so this is a working model of it.{" "}
+                <Link className="text-link" href="/work/pen-factory">
+                  Read how it works
+                </Link>
               </p>
             </div>
             <PenFactory />
@@ -85,7 +90,7 @@ export default function Home() {
               </Link>
             </div>
             <div className="card-grid">
-              {PATH.slice(0, 3).map((item) => (
+              {PATH.filter((item) => SELECTED.includes(item.org)).map((item) => (
                 <GlassLink key={item.org} href="/work" className="tile">
                   <p className="meta">{item.when}</p>
                   <h4 className="h3">{item.org}</h4>
